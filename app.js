@@ -442,3 +442,24 @@ sampleBtn.addEventListener("click", () => {
     updateInputStats();
     convertInput();
 });
+
+// ============================================================
+// THEME SWAPPER: Pretty (style.css) <-> Hideous (hideous.css)
+// ============================================================
+const themeStylesheet = document.querySelector("#theme-stylesheet");
+const themeBtn = document.querySelector("#theme-btn");
+
+let isHideous = localStorage.getItem("recipe-theme") === "hideous";
+
+function applyTheme() {
+    themeStylesheet.href = isHideous ? "hideous.css" : "style.css";
+    themeBtn.textContent = isHideous ? "Fix My Eyes ✨" : "Ugly Mode 💀";
+}
+
+themeBtn.addEventListener("click", () => {
+    isHideous = !isHideous;
+    localStorage.setItem("recipe-theme", isHideous ? "hideous" : "pretty");
+    applyTheme();
+});
+
+applyTheme();

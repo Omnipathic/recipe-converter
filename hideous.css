@@ -1,0 +1,292 @@
+/* ============================================================
+   TEMPORARY CRIME AGAINST GRAPHIC DESIGN (1998 GeoCities Edition)
+   Switch index.html back to style.css when your eyes hurt!
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Comic Sans MS", "Chalkboard SE", "Papyrus", cursive, fantasy;
+    background: repeating-linear-gradient(
+        45deg,
+        #ffff00,
+        #ffff00 20px,
+        #ff00ff 20px,
+        #ff00ff 40px,
+        #00ff00 40px,
+        #00ff00 60px
+    );
+    color: #0000ff;
+    margin: 0;
+    padding: 18px;
+}
+
+.page-frame {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #00ffff;
+    border: 12px ridge #ff0000;
+    padding: 16px;
+    box-shadow: 18px 18px 0 #800080, -10px -10px 0 #ff6600;
+}
+
+/* ============================================================
+   EYEBALL-MELTING HEADER
+   ============================================================ */
+.masthead {
+    background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, violet);
+    border: 8px double #000000;
+    padding: 16px;
+    margin-bottom: 20px;
+    text-align: center;
+    transform: rotate(-1.5deg);
+}
+
+.kicker {
+    font-family: "Papyrus", "Comic Sans MS", fantasy;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffff00;
+    background: #000080;
+    display: inline-block;
+    padding: 4px 12px;
+    border: 3px dotted #00ff00;
+    animation: blinkCrime 0.7s steps(2, start) infinite;
+}
+
+@keyframes blinkCrime {
+    to {
+        visibility: hidden;
+    }
+}
+
+.masthead h1 {
+    font-family: "Impact", "Comic Sans MS", fantasy;
+    font-size: 64px;
+    letter-spacing: 6px;
+    color: #00ff00;
+    text-shadow: 5px 5px 0 #ff0000, -4px -4px 0 #0000ff, 9px 0 0 #ffff00;
+    margin: 10px 0;
+    animation: wobble 1.4s ease-in-out infinite alternate;
+}
+
+.masthead h1 em {
+    color: #ff00ff;
+    text-decoration: underline wavy #ffff00;
+}
+
+@keyframes wobble {
+    from { transform: rotate(-2.5deg) scale(1); }
+    to { transform: rotate(2.5deg) scale(1.04); }
+}
+
+.tagline {
+    font-size: 19px;
+    color: #800000;
+    background: #ffff00;
+    border: 4px groove #ff00ff;
+    padding: 6px;
+    display: inline-block;
+}
+
+/* ============================================================
+   CONTROL STRIP OF DOOM
+   ============================================================ */
+.control-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 14px;
+    background: #ff6600;
+    border: 9px outset #00ff00;
+    padding: 14px;
+    margin-bottom: 24px;
+    transform: rotate(1deg);
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.control-label {
+    font-size: 20px;
+    font-weight: 900;
+    color: #00ffff;
+    background: #000000;
+    padding: 4px 8px;
+}
+
+.lang-readout {
+    background: #ff00ff;
+    border: 5px dashed #ffff00;
+    padding: 6px 14px;
+}
+
+#active-lang {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #00ff00;
+    text-shadow: 2px 2px 0 #000000;
+}
+
+/* ============================================================
+   UGLY 3D BEVEL BUTTONS
+   ============================================================ */
+.btn,
+.tool-btn {
+    font-family: "Comic Sans MS", cursive;
+    font-weight: bold;
+    font-size: 17px;
+    padding: 10px 18px;
+    border: 6px outset #c0c0c0;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.btn-accent {
+    background: radial-gradient(circle, #ffff00, #ff0000, #800080);
+    color: #00ff00;
+    font-size: 22px;
+    border-color: #00ffff;
+    text-shadow: 2px 2px 0 #000000;
+}
+
+.btn-accent:hover {
+    transform: rotate(6deg) scale(1.12);
+    background: #00ff00;
+    color: #ff00ff;
+}
+
+.btn-ink-outline {
+    background: #ffff00;
+    color: #ff0000;
+    border: 5px ridge #0000ff;
+}
+
+.btn-subtle {
+    background: #00ff00;
+    color: #800080;
+    border: 5px dotted #ff0000;
+}
+
+.tool-btn {
+    font-size: 13px;
+    padding: 5px 10px;
+    background: #ff00ff;
+    color: #ffff00;
+    border: 4px groove #00ff00;
+}
+
+/* ============================================================
+   CLASHING PANES
+   ============================================================ */
+.split-deck {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.pane {
+    border: 10px ridge #ff00ff;
+    padding: 8px;
+}
+
+.pane-input {
+    background: #adff2f;
+    transform: rotate(-1.2deg);
+}
+
+.pane-output {
+    background: #ff1493;
+    transform: rotate(1.3deg);
+}
+
+.pane-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0000ff;
+    color: #ffff00;
+    padding: 10px;
+    border: 4px inset #00ff00;
+    margin-bottom: 8px;
+}
+
+.step-num {
+    background: #ff0000;
+    color: #ffff00;
+    padding: 3px 8px;
+    border: 2px solid #ffffff;
+    font-size: 18px;
+}
+
+.pane-name {
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: underline;
+    color: #00ff00;
+}
+
+.meta-chip {
+    background: #ffff00;
+    color: #ff0000;
+    padding: 2px 6px;
+    font-size: 12px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 380px;
+    font-family: "Comic Sans MS", "Courier New", cursive;
+    font-size: 15px;
+    padding: 12px;
+    border: 7px inset #800080;
+}
+
+#input {
+    background: #ffff99;
+    color: #cc00cc;
+}
+
+#output {
+    background: #003300;
+    color: #ff66ff;
+}
+
+.pane-foot {
+    display: flex;
+    justify-content: space-between;
+    background: #ffff00;
+    color: #ff0000;
+    padding: 6px 10px;
+    margin-top: 8px;
+    border: 3px dashed #0000ff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ============================================================
+   CURSED FOOTER
+   ============================================================ */
+.colophon {
+    margin-top: 22px;
+    text-align: center;
+    background: #800080;
+    color: #00ff00;
+    border: 6px double #ffff00;
+    padding: 12px;
+    font-size: 18px;
+    letter-spacing: 4px;
+}
+
+@media (max-width: 860px) {
+    .split-deck {
+        grid-template-columns: 1fr;
+    }
+}
