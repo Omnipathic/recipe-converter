@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body data-lang="smoothie">
+    <div class="page-frame">
+        <!-- Editorial Masthead -->
+        <header class="masthead">
+            <div class="masthead-left">
+                <div class="kicker">INTERPOLINI CONFIG UTILITY · REV 01</div>
+                <h1>Recipe <em>Converter</em></h1>
+            </div>
+            <div class="masthead-right">
+                <p class="tagline">
+                    Drop in a <strong>Smoothie</strong> or <strong>Blur</strong> recipe.<br>
+                    Get a clean, ready-to-run <strong>Interpolini</strong> config out.
+                </p>
+            </div>
+        </header>
+
+        <form class="workbench" onsubmit="return false;">
+            <!-- Tactile Hardware Control Strip -->
+            <section class="control-strip" aria-label="Converter controls">
+                <div class="control-group">
+                    <span class="control-label">MODE</span>
+                    <div class="lang-readout">
+                        <span class="led" aria-hidden="true"></span>
+                        <p id="active-lang">Active Language: smoothie</p>
+                    </div>
+                    <button type="button" id="convert-lang" class="btn btn-ink-outline">
+                        Switch Mode ↻
+                    </button>
+                </div>
+
+                <div class="control-group">
+                    <button type="button" id="sample-btn" class="btn btn-subtle">
+                        Load Sample
+                    </button>
+                    <button type="button" id="convert" class="btn btn-accent">
+                        Convert Recipe →
+                    </button>
+                </div>
+            </section>
+
+            <!-- Dual Studio Panes -->
+            <div class="split-deck">
+                <!-- Left: Paper Input Card -->
+                <section class="pane pane-input">
+                    <div class="pane-bar">
+                        <div class="pane-id">
+                            <span class="step-num">01</span>
+                            <label for="input" class="pane-name">SOURCE RECIPE</label>
+                        </div>
+                        <div class="pane-tools">
+                            <span id="input-stats" class="meta-chip">0 lines</span>
+                            <button type="button" id="clear-btn" class="tool-btn">Clear</button>
+                        </div>
+                    </div>
+
+                    <textarea
+                        id="input"
+                        name="input"
+                        required
+                        minlength="10"
+                        spellcheck="false"
+                        placeholder="Paste your Smoothie or Blur recipe here...&#10;&#10;[interpolation]&#10;enabled: yes&#10;fps: 1920&#10;speed: medium"
+                    ></textarea>
+
+                    <div class="pane-foot">
+                        <span>INI / KEY:VALUE PARSER</span>
+                        <span id="section-stats">0 sections detected</span>
+                    </div>
+                </section>
+
+                <!-- Right: Deep Ink Output Terminal -->
+                <section class="pane pane-output">
+                    <div class="pane-bar">
+                        <div class="pane-id">
+                            <span class="step-num step-num-dark">02</span>
+                            <label for="output" class="pane-name">INTERPOLINI CONFIG</label>
+                        </div>
+                        <div class="pane-tools">
+                            <button type="button" id="copy-btn" class="tool-btn tool-btn-dark">Copy</button>
+                            <button type="button" id="download-btn" class="tool-btn tool-btn-dark">Download .cfg</button>
+                        </div>
+                    </div>
+
+                    <textarea
+                        id="output"
+                        name="output"
+                        readonly
+                        spellcheck="false"
+                        placeholder="// Converted Interpolini recipe will appear here..."
+                    ></textarea>
+
+                    <div class="pane-foot pane-foot-dark">
+                        <span id="output-status">WAITING FOR INPUT</span>
+                        <span>UTF-8 · LF</span>
+                    </div>
+                </section>
+            </div>
+        </form>
+
+        <footer class="colophon">
+            <span>SMOOTHIE / BLUR → INTERPOLINI</span>
+            <span class="hatch-rule" aria-hidden="true"></span>
+            <span>HANDCRAFTED IN VANILLA JS</span>
+        </footer>
+    </div>
+</body>
+</html>

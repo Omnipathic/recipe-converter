@@ -1,0 +1,481 @@
+:root {
+    --paper: #f4efe6;
+    --card: #fffdf8;
+    --ink: #171513;
+    --ink-soft: #5c554d;
+    --rule: #d8cfc0;
+    --terminal: #171614;
+    --terminal-bar: #211f1c;
+    --terminal-text: #efe9dc;
+    --terminal-muted: #8f887d;
+
+    /* Dynamic theme accent (changes when switching Smoothie <-> Blur!) */
+    --accent: #e84e1b;
+    --accent-dark: #c43b0e;
+    --accent-soft: #fde8df;
+    --accent-ink: #ffffff;
+    --ok: #15803d;
+}
+
+body[data-lang="blur"] {
+    --accent: #1d4ed8;
+    --accent-dark: #1e3a8a;
+    --accent-soft: #dbeafe;
+    --accent-ink: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--paper);
+    /* Subtle architectural drafting-paper dot grid */
+    background-image: radial-gradient(rgba(23, 21, 20, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1.5rem 2.5rem;
+    transition: background-color 0.25s ease;
+}
+
+.page-frame {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ============================================================
+   EDITORIAL MASTHEAD
+   ============================================================ */
+.masthead {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--ink);
+    flex-wrap: wrap;
+}
+
+.kicker {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+    transition: color 0.25s ease;
+}
+
+.masthead h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(2.25rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+}
+
+.masthead h1 em {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--accent);
+    transition: color 0.25s ease;
+}
+
+.tagline {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    text-align: right;
+}
+
+.tagline strong {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+/* ============================================================
+   TACTILE CONTROL STRIP
+   ============================================================ */
+.workbench {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.control-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 0.85rem 1.1rem;
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.control-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+}
+
+.lang-readout {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.42rem 0.85rem;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--ink);
+    border-radius: 8px;
+    transition: background-color 0.25s ease;
+}
+
+.led {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 1.5px solid var(--ink);
+    transition: background-color 0.25s ease;
+}
+
+#active-lang {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* ============================================================
+   PHYSICAL PRESS-DOWN BUTTONS
+   ============================================================ */
+.btn {
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.58rem 1.1rem;
+    border-radius: 8px;
+    border: 2px solid var(--ink);
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.2s ease;
+}
+
+.btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.btn-accent:hover {
+    background: var(--accent-dark);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn-accent:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn-ink-outline {
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.btn-ink-outline:hover {
+    background: var(--paper);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn-ink-outline:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn-subtle {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1.5px dashed var(--ink-soft);
+    font-weight: 600;
+}
+
+.btn-subtle:hover {
+    color: var(--ink);
+    border-style: solid;
+    border-color: var(--ink);
+    background: var(--paper);
+}
+
+/* ============================================================
+   SPLIT WORKBENCH PANES
+   ============================================================ */
+.split-deck {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.35rem;
+}
+
+.pane {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pane-input {
+    background: var(--card);
+}
+
+.pane-output {
+    background: var(--terminal);
+}
+
+.pane-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.72rem 1rem;
+    border-bottom: 2px solid var(--ink);
+    background: var(--paper);
+}
+
+.pane-output .pane-bar {
+    background: var(--terminal-bar);
+    border-bottom: 1.5px solid #302d28;
+}
+
+.pane-id {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.step-num {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.18rem 0.45rem;
+    border-radius: 5px;
+    background: var(--ink);
+    color: var(--card);
+}
+
+.step-num-dark {
+    background: var(--accent);
+    color: var(--accent-ink);
+    transition: background-color 0.25s ease;
+}
+
+.pane-name {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+}
+
+.pane-output .pane-name {
+    color: var(--terminal-text);
+}
+
+.pane-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.meta-chip {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    margin-right: 0.25rem;
+}
+
+.tool-btn {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.73rem;
+    font-weight: 600;
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    border: 1.5px solid var(--ink);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.12s ease, transform 0.08s ease;
+}
+
+.tool-btn:hover {
+    background: var(--accent-soft);
+}
+
+.tool-btn:active {
+    transform: translateY(1px);
+}
+
+.tool-btn-dark {
+    background: #2b2824;
+    color: var(--terminal-text);
+    border-color: #46413a;
+}
+
+.tool-btn-dark:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+.tool-btn-dark.copied {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
+}
+
+textarea {
+    width: 100%;
+    min-height: 460px;
+    resize: vertical;
+    border: none;
+    outline: none;
+    padding: 1.15rem 1.2rem;
+    font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.86rem;
+    line-height: 1.65;
+}
+
+#input {
+    background: var(--card);
+    color: var(--ink);
+}
+
+#input::placeholder {
+    color: #a39b8f;
+}
+
+#output {
+    background: var(--terminal);
+    color: #e6f4c3;
+}
+
+#output::placeholder {
+    color: #5e5950;
+}
+
+.pane-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.52rem 1rem;
+    border-top: 1.5px solid var(--rule);
+    background: var(--paper);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+}
+
+.pane-foot-dark {
+    background: var(--terminal-bar);
+    border-top: 1.5px solid #302d28;
+    color: var(--terminal-muted);
+}
+
+#output-status.ready {
+    color: #a3e635;
+    font-weight: 600;
+}
+
+/* Custom crisp scrollbars */
+textarea::-webkit-scrollbar {
+    width: 10px;
+}
+
+textarea::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#input::-webkit-scrollbar-thumb {
+    background: #cfc6b7;
+    border: 2px solid var(--card);
+    border-radius: 999px;
+}
+
+#output::-webkit-scrollbar-thumb {
+    background: #3d3933;
+    border: 2px solid var(--terminal);
+    border-radius: 999px;
+}
+
+/* ============================================================
+   COLOPHON FOOTER
+   ============================================================ */
+.colophon {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    padding-top: 0.25rem;
+}
+
+.hatch-rule {
+    flex: 1;
+    height: 8px;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 5px,
+        rgba(23, 21, 19, 0.22) 5px,
+        rgba(23, 21, 19, 0.22) 6.5px
+    );
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 860px) {
+    body {
+        padding: 1.25rem 1rem 2rem;
+    }
+
+    .masthead {
+        align-items: flex-start;
+    }
+
+    .tagline {
+        text-align: left;
+    }
+
+    .split-deck {
+        grid-template-columns: 1fr;
+    }
+
+    textarea {
+        min-height: 290px;
+    }
+}
