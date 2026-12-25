@@ -356,7 +356,7 @@ downloadBtn.addEventListener("click", () => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "interpolini-recipe.cfg";
+    link.download = "interpolini-recipe.ini";
     link.click();
     URL.revokeObjectURL(url);
 });
