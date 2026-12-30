@@ -1,6 +1,6 @@
 /* ============================================================
    TEMPORARY CRIME AGAINST GRAPHIC DESIGN (1998 GeoCities Edition)
-   Switch index.html back to style.css when your eyes hurt!
+   Toggle "Fix My Eyes" in the toolbar when you can't take it anymore!
    ============================================================ */
 
 * {
@@ -24,7 +24,7 @@ body {
 }
 
 .page-frame {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto;
     background: #00ffff;
     border: 12px ridge #ff0000;
@@ -33,15 +33,15 @@ body {
 }
 
 /* ============================================================
-   EYEBALL-MELTING HEADER
+   EYEBALL-MELTING HEADER & TABS
    ============================================================ */
 .masthead {
     background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, violet);
     border: 8px double #000000;
     padding: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     text-align: center;
-    transform: rotate(-1.5deg);
+    transform: rotate(-1.4deg);
 }
 
 .kicker {
@@ -57,14 +57,12 @@ body {
 }
 
 @keyframes blinkCrime {
-    to {
-        visibility: hidden;
-    }
+    to { visibility: hidden; }
 }
 
 .masthead h1 {
     font-family: "Impact", "Comic Sans MS", fantasy;
-    font-size: 64px;
+    font-size: 62px;
     letter-spacing: 6px;
     color: #00ff00;
     text-shadow: 5px 5px 0 #ff0000, -4px -4px 0 #0000ff, 9px 0 0 #ffff00;
@@ -83,12 +81,56 @@ body {
 }
 
 .tagline {
-    font-size: 19px;
+    font-size: 18px;
     color: #800000;
     background: #ffff00;
     border: 4px groove #ff00ff;
     padding: 6px;
     display: inline-block;
+}
+
+.subbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    background: #ff00ff;
+    border: 6px dashed #ffff00;
+    padding: 10px;
+}
+
+.view-tabs,
+.preset-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab-btn,
+.preset-chip {
+    font-family: "Comic Sans MS", cursive;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 6px 12px;
+    background: #ffff00;
+    color: #ff0000;
+    border: 5px outset #00ff00;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    background: #00ff00;
+    color: #800080;
+    border-style: inset;
+}
+
+.preset-label {
+    background: #000000;
+    color: #00ffff;
+    padding: 4px 8px;
+    font-weight: bold;
 }
 
 /* ============================================================
@@ -102,37 +144,42 @@ body {
     background: #ff6600;
     border: 9px outset #00ff00;
     padding: 14px;
-    margin-bottom: 24px;
-    transform: rotate(1deg);
+    margin-bottom: 22px;
+    transform: rotate(0.9deg);
 }
 
-.control-group {
+.control-group,
+.select-unit {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
 .control-label {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 900;
     color: #00ffff;
     background: #000000;
-    padding: 4px 8px;
+    padding: 3px 8px;
 }
 
-.lang-readout {
-    background: #ff00ff;
-    border: 5px dashed #ffff00;
-    padding: 6px 14px;
-}
-
-#active-lang {
-    margin: 0;
-    font-size: 18px;
+.hw-select {
+    font-family: "Comic Sans MS", cursive;
+    font-size: 16px;
     font-weight: bold;
-    color: #00ff00;
-    text-shadow: 2px 2px 0 #000000;
+    background: #ff00ff;
+    color: #ffff00;
+    border: 5px ridge #00ff00;
+    padding: 5px 10px;
+}
+
+.detect-badge {
+    background: #00ff00;
+    color: #ff0000;
+    font-weight: bold;
+    padding: 2px 6px;
+    border: 3px dotted #0000ff;
 }
 
 /* ============================================================
@@ -142,8 +189,8 @@ body {
 .tool-btn {
     font-family: "Comic Sans MS", cursive;
     font-weight: bold;
-    font-size: 17px;
-    padding: 10px 18px;
+    font-size: 16px;
+    padding: 9px 15px;
     border: 6px outset #c0c0c0;
     cursor: pointer;
     text-transform: uppercase;
@@ -152,20 +199,21 @@ body {
 .btn-accent {
     background: radial-gradient(circle, #ffff00, #ff0000, #800080);
     color: #00ff00;
-    font-size: 22px;
+    font-size: 20px;
     border-color: #00ffff;
     text-shadow: 2px 2px 0 #000000;
 }
 
 .btn-accent:hover {
-    transform: rotate(6deg) scale(1.12);
+    transform: rotate(6deg) scale(1.1);
     background: #00ff00;
     color: #ff00ff;
 }
 
-.btn-ink-outline {
+.btn-icon {
     background: #ffff00;
     color: #ff0000;
+    font-size: 20px;
     border: 5px ridge #0000ff;
 }
 
@@ -184,7 +232,7 @@ body {
 }
 
 /* ============================================================
-   CLASHING PANES
+   CLASHING PANES & VISUAL BUILDER
    ============================================================ */
 .split-deck {
     display: grid;
@@ -197,14 +245,19 @@ body {
     padding: 8px;
 }
 
-.pane-input {
+.pane[hidden] {
+    display: none;
+}
+
+.pane-input,
+.pane-builder {
     background: #adff2f;
-    transform: rotate(-1.2deg);
+    transform: rotate(-1deg);
 }
 
 .pane-output {
     background: #ff1493;
-    transform: rotate(1.3deg);
+    transform: rotate(1.1deg);
 }
 
 .pane-bar {
@@ -216,6 +269,8 @@ body {
     padding: 10px;
     border: 4px inset #00ff00;
     margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 
 .step-num {
@@ -223,11 +278,11 @@ body {
     color: #ffff00;
     padding: 3px 8px;
     border: 2px solid #ffffff;
-    font-size: 18px;
+    font-size: 17px;
 }
 
 .pane-name {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: bold;
     text-decoration: underline;
     color: #00ff00;
@@ -240,9 +295,29 @@ body {
     font-size: 12px;
 }
 
+.drop-wrapper {
+    position: relative;
+}
+
+.drop-overlay {
+    display: none;
+}
+
+.drop-wrapper.dragging .drop-overlay {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    background: #ff00ff;
+    color: #ffff00;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    border: 8px dashed #00ff00;
+}
+
 textarea {
     width: 100%;
-    min-height: 380px;
+    min-height: 420px;
     font-family: "Comic Sans MS", "Courier New", cursive;
     font-size: 15px;
     padding: 12px;
@@ -259,6 +334,83 @@ textarea {
     color: #ff66ff;
 }
 
+.gui-scroll {
+    max-height: 520px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 6px;
+}
+
+.gui-group {
+    background: #ffff00;
+    border: 6px groove #ff0000;
+    padding: 10px;
+}
+
+.gui-group legend {
+    background: #800080;
+    color: #00ff00;
+    padding: 4px 10px;
+    font-weight: bold;
+    border: 3px solid #00ffff;
+}
+
+.gui-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #ff0000;
+    font-weight: bold;
+}
+
+.field-full {
+    grid-column: 1 / -1;
+}
+
+.field input,
+.field select {
+    font-family: "Comic Sans MS", cursive;
+    background: #00ffff;
+    color: #800080;
+    border: 4px inset #ff00ff;
+    padding: 4px;
+}
+
+.gui-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.check-pill {
+    background: #ff00ff;
+    color: #ffff00;
+    padding: 3px 8px;
+    border: 3px dotted #00ff00;
+}
+
+.compat-box {
+    background: #ffff00;
+    color: #ff0000;
+    border: 6px double #0000ff;
+    padding: 10px;
+    margin-top: 8px;
+}
+
+.compat-title {
+    font-weight: 900;
+    text-decoration: blink underline;
+}
+
 .pane-foot {
     display: flex;
     justify-content: space-between;
@@ -271,9 +423,6 @@ textarea {
     font-weight: bold;
 }
 
-/* ============================================================
-   CURSED FOOTER
-   ============================================================ */
 .colophon {
     margin-top: 22px;
     text-align: center;
@@ -285,7 +434,7 @@ textarea {
     letter-spacing: 4px;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
     .split-deck {
         grid-template-columns: 1fr;
     }

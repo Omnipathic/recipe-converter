@@ -3,41 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recipe Converter</title>
+    <title>Recipe Converter — Smoothie · f0e Blur · Interpolini</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link id="theme-stylesheet" rel="stylesheet" href="style.css">
+    <script src="engine.js" defer></script>
     <script src="app.js" defer></script>
 </head>
-<body data-lang="smoothie">
+<body data-target="interpolini">
     <div class="page-frame">
         <!-- Editorial Masthead -->
         <header class="masthead">
             <div class="masthead-left">
-                <div class="kicker">INTERPOLINI CONFIG UTILITY · REV 01</div>
+                <div class="kicker">UNIVERSAL VIDEO INTERPOLATION UTILITY · REV 02</div>
                 <h1>Recipe <em>Converter</em></h1>
             </div>
             <div class="masthead-right">
                 <p class="tagline">
-                    Drop in a <strong>Smoothie</strong> or <strong>Blur</strong> recipe.<br>
-                    Get a clean, ready-to-run <strong>Interpolini</strong> config out.
+                    Convert any <strong>Smoothie (.ini)</strong>, <strong>f0e Blur (.cfg)</strong>, or <strong>Interpolini (.ini)</strong><br>
+                    recipe—or craft one visually and export anywhere.
                 </p>
             </div>
         </header>
 
+        <!-- Primary Workspace Tabs + Presets -->
+        <div class="subbar">
+            <div class="view-tabs" role="tablist" aria-label="Workspace mode">
+                <button type="button" class="tab-btn active" id="tab-converter" data-view="converter" role="tab" aria-selected="true">
+                    <span class="tab-num">01</span> Text Converter
+                </button>
+                <button type="button" class="tab-btn" id="tab-builder" data-view="builder" role="tab" aria-selected="false">
+                    <span class="tab-num">02</span> Visual Builder
+                </button>
+            </div>
+
+            <div class="preset-strip" aria-label="Quick starter presets">
+                <span class="preset-label">PRESETS:</span>
+                <button type="button" class="preset-chip" data-preset="clean60">Clean 60fps</button>
+                <button type="button" class="preset-chip" data-preset="heavyMontage">Heavy Montage</button>
+                <button type="button" class="preset-chip" data-preset="rifePreInterp">RIFE + SVP</button>
+                <button type="button" class="preset-chip" data-preset="crisp120">Crisp 120fps</button>
+            </div>
+        </div>
+
         <form class="workbench" onsubmit="return false;">
             <!-- Tactile Hardware Control Strip -->
             <section class="control-strip" aria-label="Converter controls">
-                <div class="control-group">
-                    <span class="control-label">MODE</span>
-                    <div class="lang-readout">
-                        <span class="led" aria-hidden="true"></span>
-                        <p id="active-lang">Active Language: smoothie</p>
+                <div class="control-group format-router">
+                    <div class="select-unit" id="source-unit">
+                        <label for="source-format" class="control-label">FROM</label>
+                        <select id="source-format" class="hw-select">
+                            <option value="smoothie">Smoothie (.ini)</option>
+                            <option value="blur">f0e Blur (.cfg)</option>
+                            <option value="interpolini">Interpolini (.ini)</option>
+                        </select>
+                        <span id="detect-badge" class="detect-badge" hidden>AUTO</span>
                     </div>
-                    <button type="button" id="convert-lang" class="btn btn-ink-outline">
-                        Switch Mode ↻
+
+                    <button type="button" id="swap-btn" class="btn btn-icon" title="Swap source and target formats">
+                        ⇄
                     </button>
+
+                    <div class="select-unit">
+                        <label for="target-format" class="control-label">TO</label>
+                        <select id="target-format" class="hw-select hw-select-target">
+                            <option value="interpolini" selected>Interpolini (.ini)</option>
+                            <option value="smoothie">Smoothie (.ini)</option>
+                            <option value="blur">f0e Blur (.cfg)</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="control-group">
@@ -48,47 +83,327 @@
                         Load Sample
                     </button>
                     <button type="button" id="convert" class="btn btn-accent">
-                        Convert Recipe →
+                        Convert →
                     </button>
                 </div>
             </section>
 
-            <!-- Dual Studio Panes -->
+            <!-- Dual Studio Deck (Left swaps between Text Input & Visual Builder; Right is always Live Output!) -->
             <div class="split-deck">
-                <!-- Left: Paper Input Card -->
-                <section class="pane pane-input">
+                <!-- LEFT PANE A: Text Input + Drag & Drop -->
+                <section class="pane pane-input" id="converter-pane">
                     <div class="pane-bar">
                         <div class="pane-id">
                             <span class="step-num">01</span>
-                            <label for="input" class="pane-name">SOURCE RECIPE</label>
+                            <label for="input" class="pane-name" id="source-pane-label">SMOOTHIE INPUT (.INI)</label>
                         </div>
                         <div class="pane-tools">
                             <span id="input-stats" class="meta-chip">0 lines</span>
+                            <input type="file" id="file-input" accept=".ini,.cfg,.txt" hidden>
+                            <button type="button" id="upload-btn" class="tool-btn">Upload</button>
                             <button type="button" id="clear-btn" class="tool-btn">Clear</button>
                         </div>
                     </div>
 
-                    <textarea
-                        id="input"
-                        name="input"
-                        required
-                        minlength="10"
-                        spellcheck="false"
-                        placeholder="Paste your Smoothie or Blur recipe here...&#10;&#10;[interpolation]&#10;enabled: yes&#10;fps: 1920&#10;speed: medium"
-                    ></textarea>
+                    <div class="drop-wrapper" id="drop-zone">
+                        <div class="drop-overlay" aria-hidden="true">
+                            <span>DROP .INI OR .CFG RECIPE HERE</span>
+                        </div>
+                        <textarea
+                            id="input"
+                            name="input"
+                            spellcheck="false"
+                            placeholder="Paste or drop ANY Smoothie (.ini), f0e Blur (.cfg), or Interpolini (.ini) recipe here...&#10;&#10;Format auto-detects automatically!"
+                        ></textarea>
+                    </div>
 
                     <div class="pane-foot">
-                        <span>INI / KEY:VALUE PARSER</span>
+                        <span id="detect-status">DRAG &amp; DROP .INI / .CFG SUPPORTED</span>
                         <span id="section-stats">0 sections detected</span>
                     </div>
                 </section>
 
-                <!-- Right: Deep Ink Output Terminal -->
+                <!-- LEFT PANE B: Universal Visual Builder GUI -->
+                <section class="pane pane-builder" id="builder-pane" hidden>
+                    <div class="pane-bar">
+                        <div class="pane-id">
+                            <span class="step-num">GUI</span>
+                            <span class="pane-name">UNIVERSAL RECIPE BUILDER</span>
+                        </div>
+                        <div class="pane-tools">
+                            <button type="button" id="reset-gui-btn" class="tool-btn">Reset Defaults</button>
+                        </div>
+                    </div>
+
+                    <div class="gui-scroll">
+                        <!-- Interpolation -->
+                        <fieldset class="gui-group">
+                            <legend>
+                                <span>Interpolation</span>
+                                <label class="toggle">
+                                    <input type="checkbox" data-field="interpolation.enabled">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </legend>
+                            <div class="gui-grid">
+                                <label class="field">
+                                    <span>Engine</span>
+                                    <select data-field="interpolation.engine">
+                                        <option value="svp">SVP</option>
+                                        <option value="rife">RIFE</option>
+                                    </select>
+                                </label>
+                                <label class="field">
+                                    <span>Target FPS / Multiplier</span>
+                                    <input type="text" data-field="interpolation.fps" placeholder="600, 1920, 4x">
+                                </label>
+                                <label class="field">
+                                    <span>Speed</span>
+                                    <select data-field="interpolation.speed">
+                                        <option value="medium">medium</option>
+                                        <option value="fast">fast</option>
+                                        <option value="faster">faster</option>
+                                        <option value="fastest">fastest</option>
+                                    </select>
+                                </label>
+                                <label class="field">
+                                    <span>Tuning / Preset</span>
+                                    <select data-field="interpolation.tuning">
+                                        <option value="weak">weak</option>
+                                        <option value="smooth">smooth</option>
+                                        <option value="film">film</option>
+                                        <option value="animation">animation</option>
+                                    </select>
+                                </label>
+                                <label class="field">
+                                    <span>Algorithm</span>
+                                    <select data-field="interpolation.algorithm">
+                                        <option value="2">2</option>
+                                        <option value="13">13</option>
+                                        <option value="23">23</option>
+                                    </select>
+                                </label>
+                                <label class="field">
+                                    <span>Block Size</span>
+                                    <select data-field="interpolation.blockSize">
+                                        <option value="auto">auto</option>
+                                        <option value="8">8</option>
+                                        <option value="16">16</option>
+                                        <option value="32">32</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="gui-checks">
+                                <label class="check-pill"><input type="checkbox" data-field="interpolation.useGpu"> Use GPU</label>
+                                <label class="check-pill"><input type="checkbox" data-field="interpolation.halfSize"> Half Size (Interpolini)</label>
+                                <label class="check-pill"><input type="checkbox" data-field="interpolation.fastMode"> Fast Mode (Interpolini)</label>
+                            </div>
+                        </fieldset>
+
+                        <!-- Frame Blending / Motion Blur -->
+                        <fieldset class="gui-group">
+                            <legend>
+                                <span>Frame Blending / Blur</span>
+                                <label class="toggle">
+                                    <input type="checkbox" data-field="blending.enabled">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </legend>
+                            <div class="gui-grid">
+                                <label class="field">
+                                    <span>Output FPS</span>
+                                    <input type="number" min="15" max="360" step="1" data-field="blending.fps">
+                                </label>
+                                <label class="field">
+                                    <span>Weighting</span>
+                                    <select data-field="blending.weighting">
+                                        <option value="gaussian_sym">gaussian_sym</option>
+                                        <option value="gaussian">gaussian</option>
+                                        <option value="equal">equal</option>
+                                        <option value="ascending">ascending</option>
+                                        <option value="vegas">vegas</option>
+                                    </select>
+                                </label>
+                                <label class="field field-range">
+                                    <span>Intensity / Blur Amount <strong data-readout="blending.intensity">1.0</strong></span>
+                                    <input type="range" min="0" max="4" step="0.05" data-field="blending.intensity">
+                                </label>
+                                <label class="field field-range">
+                                    <span>Gamma <strong data-readout="blending.gamma">1.0</strong></span>
+                                    <input type="range" min="0.2" max="3" step="0.1" data-field="blending.gamma">
+                                </label>
+                            </div>
+                            <div class="gui-checks">
+                                <label class="check-pill"><input type="checkbox" data-field="blending.brightBlend"> Bright Blend (Smoothie)</label>
+                            </div>
+                        </fieldset>
+
+                        <!-- Pre-Interpolation & Deduplication -->
+                        <fieldset class="gui-group">
+                            <legend>
+                                <span>Pre-Interpolation &amp; Dedup</span>
+                            </legend>
+                            <div class="gui-checks" style="margin-bottom: 0.7rem;">
+                                <label class="check-pill"><input type="checkbox" data-field="preInterp.enabled"> Enable Pre-Interp</label>
+                                <label class="check-pill"><input type="checkbox" data-field="dedup.enabled"> Enable Deduplication</label>
+                            </div>
+                            <div class="gui-grid">
+                                <label class="field">
+                                    <span>Pre-Interp FPS / Factor</span>
+                                    <input type="text" data-field="preInterp.fps" placeholder="2x or 360">
+                                </label>
+                                <label class="field">
+                                    <span>RIFE Model</span>
+                                    <input type="text" data-field="rife.model" placeholder="rife-v4.6">
+                                </label>
+                                <label class="field">
+                                    <span>Dedup Threshold</span>
+                                    <input type="number" min="0" max="0.2" step="0.001" data-field="dedup.threshold">
+                                </label>
+                                <label class="field">
+                                    <span>Dedup Repeats (Interpolini)</span>
+                                    <input type="number" min="1" max="500" step="1" data-field="dedup.repeats">
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <!-- Color Grading & LUT -->
+                        <fieldset class="gui-group">
+                            <legend>
+                                <span>Color &amp; LUT</span>
+                                <label class="toggle">
+                                    <input type="checkbox" data-field="color.enabled">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </legend>
+                            <div class="gui-grid">
+                                <label class="field field-range">
+                                    <span>Brightness <strong data-readout="color.brightness">1.0</strong></span>
+                                    <input type="range" min="0" max="2" step="0.05" data-field="color.brightness">
+                                </label>
+                                <label class="field field-range">
+                                    <span>Contrast <strong data-readout="color.contrast">1.0</strong></span>
+                                    <input type="range" min="0" max="2" step="0.05" data-field="color.contrast">
+                                </label>
+                                <label class="field field-range">
+                                    <span>Saturation <strong data-readout="color.saturation">1.0</strong></span>
+                                    <input type="range" min="0" max="2" step="0.05" data-field="color.saturation">
+                                </label>
+                                <label class="field field-range">
+                                    <span>Hue <strong data-readout="color.hue">0</strong></span>
+                                    <input type="range" min="0" max="360" step="5" data-field="color.hue">
+                                </label>
+                                <label class="field field-full">
+                                    <span>LUT Path (Smoothie / Interpolini)</span>
+                                    <input type="text" data-field="color.lutPath" placeholder="Optional path to .cube LUT">
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <!-- Masking, Timescale & Upscale -->
+                        <fieldset class="gui-group">
+                            <legend>
+                                <span>Masking, Timescale &amp; Upscale</span>
+                            </legend>
+                            <div class="gui-checks" style="margin-bottom: 0.7rem;">
+                                <label class="check-pill"><input type="checkbox" data-field="mask.enabled"> Artifact / Peel Mask</label>
+                                <label class="check-pill"><input type="checkbox" data-field="timescale.enabled"> Timescale</label>
+                                <label class="check-pill"><input type="checkbox" data-field="upscale.enabled"> Upscale (Interpolini)</label>
+                            </div>
+                            <div class="gui-grid">
+                                <label class="field">
+                                    <span>Mask Method</span>
+                                    <select data-field="mask.method">
+                                        <option value="peel">peel</option>
+                                        <option value="image">image</option>
+                                    </select>
+                                </label>
+                                <label class="field">
+                                    <span>Mask File Name</span>
+                                    <input type="text" data-field="mask.fileName" placeholder="hud_mask.png">
+                                </label>
+                                <label class="field">
+                                    <span>Timescale In</span>
+                                    <input type="number" min="0.1" max="4" step="0.1" data-field="timescale.in">
+                                </label>
+                                <label class="field">
+                                    <span>Timescale Out</span>
+                                    <input type="number" min="0.1" max="4" step="0.1" data-field="timescale.out">
+                                </label>
+                                <label class="field">
+                                    <span>Upscale Resolution</span>
+                                    <select data-field="upscale.resolution">
+                                        <option value="1080p">1080p</option>
+                                        <option value="1440p">1440p</option>
+                                        <option value="2160p">2160p</option>
+                                    </select>
+                                </label>
+                                <label class="field">
+                                    <span>Upscale Method</span>
+                                    <select data-field="upscale.method">
+                                        <option value="nearest">nearest</option>
+                                        <option value="bilinear">bilinear</option>
+                                        <option value="bicubic">bicubic</option>
+                                        <option value="lanczos">lanczos</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <!-- Output & Encoding -->
+                        <fieldset class="gui-group">
+                            <legend>
+                                <span>Output &amp; Encoding</span>
+                            </legend>
+                            <div class="gui-grid">
+                                <label class="field">
+                                    <span>Codec</span>
+                                    <select data-field="output.codec">
+                                        <option value="h264">h264</option>
+                                        <option value="h265">h265</option>
+                                        <option value="av1">av1</option>
+                                    </select>
+                                </label>
+                                <label class="field">
+                                    <span>Encoder</span>
+                                    <select data-field="output.encoder">
+                                        <option value="hardware">hardware (GPU)</option>
+                                        <option value="software">software (CPU)</option>
+                                    </select>
+                                </label>
+                                <label class="field">
+                                    <span>Container</span>
+                                    <select data-field="output.container">
+                                        <option value="mp4">mp4</option>
+                                        <option value="mkv">mkv</option>
+                                        <option value="avi">avi</option>
+                                        <option value="webm">webm</option>
+                                    </select>
+                                </label>
+                                <label class="field">
+                                    <span>Quality (CRF / CQ)</span>
+                                    <input type="number" min="0" max="51" step="1" data-field="output.quality">
+                                </label>
+                                <label class="field field-full">
+                                    <span>Custom FFmpeg Options</span>
+                                    <input type="text" data-field="output.options" placeholder="Optional extra ffmpeg flags">
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="pane-foot">
+                        <span>LIVE TWO-WAY SYNC</span>
+                        <span>CHANGES EXPORT INSTANTLY →</span>
+                    </div>
+                </section>
+
+                <!-- RIGHT PANE: Deep Ink Live Output Terminal -->
                 <section class="pane pane-output">
                     <div class="pane-bar">
                         <div class="pane-id">
                             <span class="step-num step-num-dark">02</span>
-                            <label for="output" class="pane-name">INTERPOLINI CONFIG</label>
+                            <label for="output" class="pane-name" id="target-pane-label">INTERPOLINI OUTPUT (.INI)</label>
                         </div>
                         <div class="pane-tools">
                             <button type="button" id="copy-btn" class="tool-btn tool-btn-dark">Copy</button>
@@ -101,21 +416,27 @@
                         name="output"
                         readonly
                         spellcheck="false"
-                        placeholder="// Converted Interpolini recipe will appear here..."
+                        placeholder="// Converted config will appear here..."
                     ></textarea>
+
+                    <!-- Compatibility Warnings Box (auto-hides when everything translates 1:1) -->
+                    <div id="compat-box" class="compat-box" hidden>
+                        <div class="compat-title">COMPATIBILITY NOTES</div>
+                        <ul id="compat-list" class="compat-list"></ul>
+                    </div>
 
                     <div class="pane-foot pane-foot-dark">
                         <span id="output-status">WAITING FOR INPUT</span>
-                        <span>UTF-8 · LF</span>
+                        <span id="output-filename">interpolini-recipe.ini</span>
                     </div>
                 </section>
             </div>
         </form>
 
         <footer class="colophon">
-            <span>SMOOTHIE / BLUR → INTERPOLINI</span>
+            <span>SMOOTHIE (.INI) ⇄ F0E BLUR (.CFG) ⇄ INTERPOLINI (.INI)</span>
             <span class="hatch-rule" aria-hidden="true"></span>
-            <span>HANDCRAFTED IN VANILLA JS</span>
+            <span>100% CLIENT-SIDE · GITHUB PAGES READY</span>
         </footer>
     </div>
 </body>
