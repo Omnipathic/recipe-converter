@@ -432,26 +432,113 @@ downloadBtn.addEventListener("click", () => {
 });
 
 // ============================================================
-// THEME SWAPPER: Pretty (style.css) <-> Hideous (hideous.css)
+// DISPLAY & THEME STUDIO (6 Design Systems + Layout Controls)
 // ============================================================
 const themeStylesheet = document.querySelector("#theme-stylesheet");
-const themeBtn = document.querySelector("#theme-btn");
+const displayToggle = document.querySelector("#display-toggle");
+const displayDrawer = document.querySelector("#display-drawer");
+const activeThemeTag = document.querySelector("#active-theme-tag");
+const resetDisplayBtn = document.querySelector("#reset-display-btn");
+const themeCards = document.querySelectorAll(".theme-card");
+const segGroups = document.querySelectorAll(".seg-control");
 
-let isHideous = localStorage.getItem("recipe-theme") === "hideous";
+const THEME_LABELS = {
+    wallhack: "WALLHACK",
+    swiss: "SWISS STUDIO",
+    linear: "PRECISION",
+    nothing: "NOTHING DOT",
+    terminal: "CRT AMBER",
+    hideous: "UGLY 💀",
+};
 
-function applyTheme() {
-    themeStylesheet.href = isHideous ? "hideous.css" : "style.css";
-    themeBtn.textContent = isHideous ? "Fix My Eyes ✨" : "Ugly Mode 💀";
+const DEFAULT_DISPLAY_PREFS = {
+    theme: "wallhack",
+    layout: "split",
+    density: "balanced",
+    codeSize: "md",
+    wrap: "on",
+};
+
+function loadDisplayPrefs() {
+    try {
+        const raw = localStorage.getItem("recipe-display-prefs");
+        if (!raw) return { ...DEFAULT_DISPLAY_PREFS };
+        return { ...DEFAULT_DISPLAY_PREFS, ...JSON.parse(raw) };
+    } catch {
+        return { ...DEFAULT_DISPLAY_PREFS };
+    }
 }
 
-themeBtn.addEventListener("click", () => {
-    isHideous = !isHideous;
-    localStorage.setItem("recipe-theme", isHideous ? "hideous" : "pretty");
-    applyTheme();
+let displayPrefs = loadDisplayPrefs();
+
+function saveDisplayPrefs() {
+    try {
+        localStorage.setItem("recipe-display-prefs", JSON.stringify(displayPrefs));
+    } catch {
+        // Ignore storage errors in restricted private browsing modes
+    }
+}
+
+function applyDisplayPrefs() {
+    const isHideous = displayPrefs.theme === "hideous";
+    themeStylesheet.href = isHideous ? "hideous.css" : "style.css";
+
+    document.body.dataset.theme = isHideous ? "wallhack" : displayPrefs.theme;
+    document.body.dataset.layout = displayPrefs.layout;
+    document.body.dataset.density = displayPrefs.density;
+    document.body.dataset.codeSize = displayPrefs.codeSize;
+    document.body.dataset.wrap = displayPrefs.wrap;
+
+    activeThemeTag.textContent = THEME_LABELS[displayPrefs.theme] || "WALLHACK";
+
+    for (const card of themeCards) {
+        const active = card.dataset.themePick === displayPrefs.theme;
+        card.classList.toggle("active", active);
+        card.setAttribute("aria-pressed", String(active));
+    }
+
+    for (const group of segGroups) {
+        const key = group.dataset.optGroup;
+        const currentVal = displayPrefs[key];
+        for (const btn of group.querySelectorAll(".seg-btn")) {
+            btn.classList.toggle("active", btn.dataset.optVal === currentVal);
+        }
+    }
+}
+
+displayToggle.addEventListener("click", () => {
+    const willOpen = displayDrawer.hidden;
+    displayDrawer.hidden = !willOpen;
+    displayToggle.setAttribute("aria-expanded", String(willOpen));
+});
+
+for (const card of themeCards) {
+    card.addEventListener("click", () => {
+        displayPrefs.theme = card.dataset.themePick;
+        saveDisplayPrefs();
+        applyDisplayPrefs();
+    });
+}
+
+for (const group of segGroups) {
+    const key = group.dataset.optGroup;
+    for (const btn of group.querySelectorAll(".seg-btn")) {
+        btn.addEventListener("click", () => {
+            displayPrefs[key] = btn.dataset.optVal;
+            saveDisplayPrefs();
+            applyDisplayPrefs();
+        });
+    }
+}
+
+resetDisplayBtn.addEventListener("click", () => {
+    displayPrefs = { ...DEFAULT_DISPLAY_PREFS };
+    saveDisplayPrefs();
+    applyDisplayPrefs();
 });
 
 // Initial setup
-applyTheme();
+applyDisplayPrefs();
 syncRecipeToGui();
 updateFormatChrome();
 updateInputStats();

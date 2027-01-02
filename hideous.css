@@ -32,6 +32,98 @@ body {
     box-shadow: 18px 18px 0 #800080, -10px -10px 0 #ff6600;
 }
 
+/* CURSED TOP RAIL & DISPLAY DRAWER */
+.top-rail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #000080;
+    color: #ffff00;
+    padding: 10px;
+    border: 6px outset #00ff00;
+    margin-bottom: 14px;
+}
+
+.rail-btn {
+    font-family: "Comic Sans MS", cursive;
+    font-size: 16px;
+    font-weight: bold;
+    background: #ff00ff;
+    color: #ffff00;
+    border: 5px ridge #00ff00;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.rail-pill {
+    background: #ffff00;
+    color: #ff0000;
+    padding: 2px 6px;
+    margin-left: 6px;
+}
+
+.display-drawer {
+    background: #adff2f;
+    border: 8px double #ff0000;
+    padding: 14px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 14px;
+}
+
+.display-drawer[hidden] {
+    display: none;
+}
+
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.theme-card,
+.seg-btn,
+.drawer-reset {
+    font-family: "Comic Sans MS", cursive;
+    font-weight: bold;
+    background: #ffff00;
+    color: #800080;
+    border: 4px outset #ff00ff;
+    padding: 6px;
+    cursor: pointer;
+}
+
+.theme-card.active,
+.seg-btn.active {
+    background: #ff0000;
+    color: #00ff00;
+    border-style: inset;
+}
+
+.display-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.seg-control {
+    display: flex;
+    gap: 4px;
+}
+
+body[data-layout="stacked"] .split-deck {
+    grid-template-columns: 1fr;
+}
+
+body[data-layout="focus"] .masthead,
+body[data-layout="focus"] .preset-strip,
+body[data-layout="focus"] .colophon {
+    display: none;
+}
+
 /* ============================================================
    EYEBALL-MELTING HEADER & TABS
    ============================================================ */

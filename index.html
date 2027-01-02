@@ -3,27 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recipe Converter — Smoothie · f0e Blur · Interpolini</title>
+    <title>RECIPE CONVERTER // SMOOTHIE · BLUR · INTERPOLINI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link id="theme-stylesheet" rel="stylesheet" href="style.css">
     <script src="engine.js" defer></script>
     <script src="app.js" defer></script>
 </head>
-<body data-target="interpolini">
+<body data-theme="wallhack" data-target="interpolini" data-layout="split" data-density="balanced" data-code-size="md" data-wrap="on">
     <div class="page-frame">
-        <!-- Editorial Masthead -->
+        <!-- Top Utility Rail -->
+        <div class="top-rail">
+            <div class="rail-left">
+                <span class="rail-tag">SYS // RC-02</span>
+                <span class="rail-sep">/</span>
+                <span class="rail-meta">SMOOTHIE · F0E BLUR · INTERPOLINI</span>
+            </div>
+            <div class="rail-right">
+                <button type="button" id="display-toggle" class="rail-btn" aria-expanded="false" aria-controls="display-drawer">
+                    <span class="rail-dot" aria-hidden="true"></span>
+                    DISPLAY &amp; THEMES
+                    <span id="active-theme-tag" class="rail-pill">WALLHACK</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Collapsible Display & Theme Studio Drawer -->
+        <section id="display-drawer" class="display-drawer" hidden aria-label="Display and theme settings">
+            <div class="drawer-section drawer-themes">
+                <div class="drawer-heading">
+                    <span>01 // DESIGN SYSTEM</span>
+                    <span class="drawer-sub">INSPIRED BY ICONIC UI/UX CRAFT</span>
+                </div>
+                <div class="theme-grid" role="radiogroup" aria-label="Select visual theme">
+                    <button type="button" class="theme-card active" data-theme-pick="wallhack">
+                        <span class="swatch-row" aria-hidden="true">
+                            <span style="background:#090909"></span>
+                            <span style="background:#161616"></span>
+                            <span style="background:#f4f4f0"></span>
+                            <span style="background:#ff2e00"></span>
+                        </span>
+                        <strong>WALLHACK</strong>
+                        <small>Scandinavian industrial</small>
+                    </button>
+
+                    <button type="button" class="theme-card" data-theme-pick="swiss">
+                        <span class="swatch-row" aria-hidden="true">
+                            <span style="background:#f4efe6"></span>
+                            <span style="background:#fffdf8"></span>
+                            <span style="background:#171513"></span>
+                            <span style="background:#e84e1b"></span>
+                        </span>
+                        <strong>SWISS STUDIO</strong>
+                        <small>Teenage Eng / Braun</small>
+                    </button>
+
+                    <button type="button" class="theme-card" data-theme-pick="linear">
+                        <span class="swatch-row" aria-hidden="true">
+                            <span style="background:#0b0c10"></span>
+                            <span style="background:#13151d"></span>
+                            <span style="background:#e6e8ef"></span>
+                            <span style="background:#5e6ad2"></span>
+                        </span>
+                        <strong>PRECISION DARK</strong>
+                        <small>Linear / Raycast craft</small>
+                    </button>
+
+                    <button type="button" class="theme-card" data-theme-pick="nothing">
+                        <span class="swatch-row" aria-hidden="true">
+                            <span style="background:#f2f2ef"></span>
+                            <span style="background:#ffffff"></span>
+                            <span style="background:#111111"></span>
+                            <span style="background:#d71921"></span>
+                        </span>
+                        <strong>NOTHING DOT</strong>
+                        <small>Monochrome hardware</small>
+                    </button>
+
+                    <button type="button" class="theme-card" data-theme-pick="terminal">
+                        <span class="swatch-row" aria-hidden="true">
+                            <span style="background:#0a0b09"></span>
+                            <span style="background:#131510"></span>
+                            <span style="background:#ffb000"></span>
+                            <span style="background:#4ade80"></span>
+                        </span>
+                        <strong>CRT AMBER</strong>
+                        <small>Retro workstation</small>
+                    </button>
+
+                    <button type="button" class="theme-card" data-theme-pick="hideous">
+                        <span class="swatch-row" aria-hidden="true">
+                            <span style="background:#ffff00"></span>
+                            <span style="background:#ff00ff"></span>
+                            <span style="background:#00ff00"></span>
+                            <span style="background:#00ffff"></span>
+                        </span>
+                        <strong>UGLY MODE 💀</strong>
+                        <small>1998 GeoCities crime</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="drawer-section drawer-options">
+                <div class="drawer-heading">
+                    <span>02 // DISPLAY &amp; WORKSPACE</span>
+                    <button type="button" id="reset-display-btn" class="drawer-reset">RESET</button>
+                </div>
+
+                <div class="display-controls">
+                    <div class="opt-group">
+                        <span class="opt-label">LAYOUT</span>
+                        <div class="seg-control" data-opt-group="layout">
+                            <button type="button" class="seg-btn active" data-opt-val="split">Split</button>
+                            <button type="button" class="seg-btn" data-opt-val="stacked">Stacked</button>
+                            <button type="button" class="seg-btn" data-opt-val="focus">Focus</button>
+                        </div>
+                    </div>
+
+                    <div class="opt-group">
+                        <span class="opt-label">DENSITY</span>
+                        <div class="seg-control" data-opt-group="density">
+                            <button type="button" class="seg-btn" data-opt-val="compact">Compact</button>
+                            <button type="button" class="seg-btn active" data-opt-val="balanced">Balanced</button>
+                            <button type="button" class="seg-btn" data-opt-val="spacious">Spacious</button>
+                        </div>
+                    </div>
+
+                    <div class="opt-group">
+                        <span class="opt-label">CODE SIZE</span>
+                        <div class="seg-control" data-opt-group="codeSize">
+                            <button type="button" class="seg-btn" data-opt-val="sm">S</button>
+                            <button type="button" class="seg-btn active" data-opt-val="md">M</button>
+                            <button type="button" class="seg-btn" data-opt-val="lg">L</button>
+                        </div>
+                    </div>
+
+                    <div class="opt-group">
+                        <span class="opt-label">LINE WRAP</span>
+                        <div class="seg-control" data-opt-group="wrap">
+                            <button type="button" class="seg-btn active" data-opt-val="on">Wrap</button>
+                            <button type="button" class="seg-btn" data-opt-val="off">Scroll</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Editorial / Industrial Masthead -->
         <header class="masthead">
             <div class="masthead-left">
-                <div class="kicker">UNIVERSAL VIDEO INTERPOLATION UTILITY · REV 02</div>
-                <h1>Recipe <em>Converter</em></h1>
+                <div class="kicker">UNIVERSAL VIDEO INTERPOLATION UTILITY // REV 02</div>
+                <h1>RECIPE <em>CONVERTER</em></h1>
             </div>
             <div class="masthead-right">
                 <p class="tagline">
                     Convert any <strong>Smoothie (.ini)</strong>, <strong>f0e Blur (.cfg)</strong>, or <strong>Interpolini (.ini)</strong><br>
-                    recipe—or craft one visually and export anywhere.
+                    recipe—or build one visually and export to any engine.
                 </p>
+                <div class="spec-row">
+                    <span>FORMATS: 03</span>
+                    <span>PAIRS: 06</span>
+                    <span>CLIENT-SIDE: 100%</span>
+                </div>
             </div>
         </header>
 
@@ -31,15 +173,15 @@
         <div class="subbar">
             <div class="view-tabs" role="tablist" aria-label="Workspace mode">
                 <button type="button" class="tab-btn active" id="tab-converter" data-view="converter" role="tab" aria-selected="true">
-                    <span class="tab-num">01</span> Text Converter
+                    <span class="tab-num">01</span> TEXT CONVERTER
                 </button>
                 <button type="button" class="tab-btn" id="tab-builder" data-view="builder" role="tab" aria-selected="false">
-                    <span class="tab-num">02</span> Visual Builder
+                    <span class="tab-num">02</span> VISUAL BUILDER
                 </button>
             </div>
 
             <div class="preset-strip" aria-label="Quick starter presets">
-                <span class="preset-label">PRESETS:</span>
+                <span class="preset-label">PRESETS //</span>
                 <button type="button" class="preset-chip" data-preset="clean60">Clean 60fps</button>
                 <button type="button" class="preset-chip" data-preset="heavyMontage">Heavy Montage</button>
                 <button type="button" class="preset-chip" data-preset="rifePreInterp">RIFE + SVP</button>
@@ -48,7 +190,7 @@
         </div>
 
         <form class="workbench" onsubmit="return false;">
-            <!-- Tactile Hardware Control Strip -->
+            <!-- Hardware Control Strip -->
             <section class="control-strip" aria-label="Converter controls">
                 <div class="control-group format-router">
                     <div class="select-unit" id="source-unit">
@@ -76,9 +218,6 @@
                 </div>
 
                 <div class="control-group">
-                    <button type="button" id="theme-btn" class="btn btn-subtle">
-                        Ugly Mode 💀
-                    </button>
                     <button type="button" id="sample-btn" class="btn btn-subtle">
                         Load Sample
                     </button>
@@ -88,7 +227,7 @@
                 </div>
             </section>
 
-            <!-- Dual Studio Deck (Left swaps between Text Input & Visual Builder; Right is always Live Output!) -->
+            <!-- Dual Studio Deck -->
             <div class="split-deck">
                 <!-- LEFT PANE A: Text Input + Drag & Drop -->
                 <section class="pane pane-input" id="converter-pane">
@@ -113,7 +252,7 @@
                             id="input"
                             name="input"
                             spellcheck="false"
-                            placeholder="Paste or drop ANY Smoothie (.ini), f0e Blur (.cfg), or Interpolini (.ini) recipe here...&#10;&#10;Format auto-detects automatically!"
+                            placeholder="Paste or drop ANY Smoothie (.ini), f0e Blur (.cfg), or Interpolini (.ini) recipe here...&#10;&#10;Format auto-detects automatically."
                         ></textarea>
                     </div>
 
@@ -243,7 +382,7 @@
                             <legend>
                                 <span>Pre-Interpolation &amp; Dedup</span>
                             </legend>
-                            <div class="gui-checks" style="margin-bottom: 0.7rem;">
+                            <div class="gui-checks gui-checks-top">
                                 <label class="check-pill"><input type="checkbox" data-field="preInterp.enabled"> Enable Pre-Interp</label>
                                 <label class="check-pill"><input type="checkbox" data-field="dedup.enabled"> Enable Deduplication</label>
                             </div>
@@ -305,7 +444,7 @@
                             <legend>
                                 <span>Masking, Timescale &amp; Upscale</span>
                             </legend>
-                            <div class="gui-checks" style="margin-bottom: 0.7rem;">
+                            <div class="gui-checks gui-checks-top">
                                 <label class="check-pill"><input type="checkbox" data-field="mask.enabled"> Artifact / Peel Mask</label>
                                 <label class="check-pill"><input type="checkbox" data-field="timescale.enabled"> Timescale</label>
                                 <label class="check-pill"><input type="checkbox" data-field="upscale.enabled"> Upscale (Interpolini)</label>
@@ -398,7 +537,7 @@
                     </div>
                 </section>
 
-                <!-- RIGHT PANE: Deep Ink Live Output Terminal -->
+                <!-- RIGHT PANE: Live Output Terminal -->
                 <section class="pane pane-output">
                     <div class="pane-bar">
                         <div class="pane-id">
@@ -419,7 +558,7 @@
                         placeholder="// Converted config will appear here..."
                     ></textarea>
 
-                    <!-- Compatibility Warnings Box (auto-hides when everything translates 1:1) -->
+                    <!-- Compatibility Notes Box -->
                     <div id="compat-box" class="compat-box" hidden>
                         <div class="compat-title">COMPATIBILITY NOTES</div>
                         <ul id="compat-list" class="compat-list"></ul>
@@ -436,7 +575,7 @@
         <footer class="colophon">
             <span>SMOOTHIE (.INI) ⇄ F0E BLUR (.CFG) ⇄ INTERPOLINI (.INI)</span>
             <span class="hatch-rule" aria-hidden="true"></span>
-            <span>100% CLIENT-SIDE · GITHUB PAGES READY</span>
+            <span>ENGINEERED IN VANILLA HTML / CSS / JS</span>
         </footer>
     </div>
 </body>
